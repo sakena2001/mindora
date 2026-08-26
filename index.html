@@ -1,0 +1,989 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindora — Study Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5f6f2;
+  --card: #ffffff;
+  --text: #202525;
+  --muted: #777;
+  --accent: #3d7c78;
+  --accent-light: #e3efed;
+  --border: #e5e7e5;
+  --dark: #202525;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* NAV */
+
+nav {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6%;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+/* MAIN */
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 25px 70px;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.welcome p {
+  color: var(--muted);
+}
+
+/* TOP STATS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.stat-icon {
+  font-size: 25px;
+}
+
+.stat-title {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.stat-value {
+  font-size: 27px;
+  font-weight: 750;
+  margin-top: 3px;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.panel-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 18px;
+}
+
+/* GOALS */
+
+.goal {
+  margin-bottom: 18px;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.progress {
+  height: 9px;
+  background: #edf0ee;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+/* TASKS */
+
+.task-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.task-form input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-weight: 600;
+}
+
+.add-btn {
+  background: var(--dark);
+  color: white;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.task input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.task.done span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* TIMER */
+
+.timer-box {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.timer-mode {
+  color: #b8c5c3;
+  font-size: 13px;
+}
+
+.timer {
+  font-size: 65px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 10px 0 18px;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.timer-buttons button {
+  background: white;
+  color: var(--dark);
+}
+
+.timer-buttons button:last-child {
+  background: #506f6c;
+  color: white;
+}
+
+/* STREAK */
+
+.streak-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.day {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.day-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin: 5px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef0ee;
+}
+
+.day.active .day-circle {
+  background: var(--accent);
+  color: white;
+}
+
+/* SUBJECTS */
+
+.subject {
+  display: flex;
+  align-items: center;
+  margin: 15px 0;
+}
+
+.subject-name {
+  width: 90px;
+  font-size: 14px;
+}
+
+.subject-progress {
+  flex: 1;
+  height: 8px;
+  background: #edf0ee;
+  border-radius: 10px;
+}
+
+.subject-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+/* PET */
+
+.pet-box {
+  text-align: center;
+  background: #f7faf8;
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.pet {
+  font-size: 85px;
+  margin: 10px;
+}
+
+.pet-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.pet-status {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 5px 0 15px;
+}
+
+.customize {
+  background: var(--dark);
+  color: white;
+}
+
+.premium-label {
+  display: inline-block;
+  background: #eee4c5;
+  color: #705c21;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+/* MEMBERSHIP */
+
+.membership {
+  margin-top: 20px;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.price-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.price-card.featured {
+  border: 2px solid var(--accent);
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 750;
+  margin: 8px 0;
+}
+
+.price small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.price-card button {
+  width: 100%;
+  background: var(--dark);
+  color: white;
+  margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing {
+    grid-template-columns: 1fr;
+  }
+
+  nav div:last-child {
+    display: none;
+  }
+}
+
+@media(max-width: 500px) {
+
+  main {
+    padding: 25px 15px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 15px;
+  }
+
+  .timer {
+    font-size: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Mind<span>ora</span></div>
+
+  <div>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#timer">Timer</a>
+    <a href="#membership">Premium</a>
+  </div>
+</nav>
+
+
+<main id="dashboard">
+
+  <div class="welcome">
+    <h1>Good evening 👋</h1>
+    <p>Let's make today count.</p>
+  </div>
+
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-title">Current Streak</div>
+      <div class="stat-value">7 days</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-title">Today's Study</div>
+      <div class="stat-value">3h 25m</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-title">Goals Completed</div>
+      <div class="stat-value">4 / 6</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-title">Study Points</div>
+      <div class="stat-value">820</div>
+    </div>
+
+  </div>
+
+
+  <div class="dashboard">
+
+    <!-- LEFT -->
+
+    <div>
+
+      <!-- GOALS -->
+
+      <div class="panel">
+
+        <h2>🎯 Today's Goals</h2>
+
+        <div class="goal">
+          <div class="goal-head">
+            <span>Study 6 hours</span>
+            <span>3h 25m / 6h</span>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:57%"></div>
+          </div>
+        </div>
+
+
+        <div class="goal">
+          <div class="goal-head">
+            <span>Complete 100 questions</span>
+            <span>70 / 100</span>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:70%"></div>
+          </div>
+        </div>
+
+
+        <div class="goal">
+          <div class="goal-head">
+            <span>Revise Biology</span>
+            <span>Completed</span>
+          </div>
+
+          <div class="progress">
+            <div class="progress-bar" style="width:100%"></div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- TO DO -->
+
+      <div class="panel">
+
+        <h2>✅ To-Do</h2>
+
+        <div class="task-form">
+
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a task..."
+          >
+
+          <button class="add-btn" id="addTask">
+            Add
+          </button>
+
+        </div>
+
+
+        <div id="taskList">
+
+          <label class="task">
+            <input type="checkbox">
+            <span>Finish Physics PYQs</span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox">
+            <span>Revise Chemical Bonding</span>
+          </label>
+
+          <label class="task done">
+            <input type="checkbox" checked>
+            <span>Read Biology NCERT</span>
+          </label>
+
+          <label class="task">
+            <input type="checkbox">
+            <span>Complete test analysis</span>
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUBJECT TRACKER -->
+
+      <div class="panel">
+
+        <h2>📊 Subject Tracker</h2>
+        <p class="panel-subtitle">
+          Today's progress
+        </p>
+
+        <div class="subject">
+          <div class="subject-name">Physics</div>
+
+          <div class="subject-progress">
+            <div class="subject-fill" style="width:65%"></div>
+          </div>
+        </div>
+
+        <div class="subject">
+          <div class="subject-name">Chemistry</div>
+
+          <div class="subject-progress">
+            <div class="subject-fill" style="width:80%"></div>
+          </div>
+        </div>
+
+        <div class="subject">
+          <div class="subject-name">Biology</div>
+
+          <div class="subject-progress">
+            <div class="subject-fill" style="width:90%"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+
+    <div>
+
+      <!-- TIMER -->
+
+      <div class="panel" id="timer">
+
+        <h2>⏱️ Focus Timer</h2>
+
+        <div class="timer-box">
+
+          <div class="timer-mode">
+            FOCUS SESSION
+          </div>
+
+          <div class="timer" id="timerDisplay">
+            50:00
+          </div>
+
+          <div class="timer-buttons">
+
+            <button id="startTimer">
+              Start
+            </button>
+
+            <button id="pauseTimer">
+              Pause
+            </button>
+
+            <button id="resetTimer">
+              Reset
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- STREAK -->
+
+      <div class="panel">
+
+        <h2>🔥 Your Streak</h2>
+
+        <p class="panel-subtitle">
+          Keep showing up every day.
+        </p>
+
+        <strong>
+          7 day streak 🔥
+        </strong>
+
+        <div class="streak-days">
+
+          <div class="day active">
+            M
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            T
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            W
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            T
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            F
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            S
+            <div class="day-circle">✓</div>
+          </div>
+
+          <div class="day active">
+            S
+            <div class="day-circle">✓</div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- PET -->
+
+      <div class="panel">
+
+        <h2>
+          🐾 Your Study Pet
+          <span class="premium-label">PREMIUM</span>
+        </h2>
+
+        <div class="pet-box">
+
+          <div class="pet">
+            🐧
+          </div>
+
+          <div class="pet-name">
+            Mochi
+          </div>
+
+          <div class="pet-status">
+            Happy • Level 8 • 820 XP
+          </div>
+
+          <button class="customize">
+            Customize Pet ✨
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- MEMBERSHIP -->
+
+  <div class="panel membership" id="membership">
+
+    <h2>✨ Mindora Premium</h2>
+
+    <p class="panel-subtitle">
+      Make your study journey more personal.
+    </p>
+
+
+    <div class="pricing">
+
+      <div class="price-card">
+
+        <h3>Monthly</h3>
+
+        <div class="price">
+          ₹99
+          <small>/month</small>
+        </div>
+
+        <p>
+          Flexible monthly access
+        </p>
+
+        <button>
+          Choose Plan
+        </button>
+
+      </div>
+
+
+      <div class="price-card featured">
+
+        <h3>6 Months</h3>
+
+        <div class="price">
+          ₹499
+          <small>/6 months</small>
+        </div>
+
+        <p>
+          Save compared with monthly
+        </p>
+
+        <button>
+          Choose Plan
+        </button>
+
+      </div>
+
+
+      <div class="price-card">
+
+        <h3>Yearly</h3>
+
+        <div class="price">
+          ₹999
+          <small>/year</small>
+        </div>
+
+        <p>
+          Best long-term value
+        </p>
+
+        <button>
+          Choose Plan
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<script>
+
+/* =========================
+   TO-DO LIST
+========================= */
+
+const taskInput = document.getElementById("taskInput");
+const addTask = document.getElementById("addTask");
+const taskList = document.getElementById("taskList");
+
+function addNewTask() {
+
+  const text = taskInput.value.trim();
+
+  if (!text) return;
+
+  const label = document.createElement("label");
+
+  label.className = "task";
+
+  label.innerHTML = `
+    <input type="checkbox">
+    <span>${escapeHTML(text)}</span>
+  `;
+
+  const checkbox = label.querySelector("input");
+
+  checkbox.addEventListener("change", function() {
+
+    label.classList.toggle(
+      "done",
+      checkbox.checked
+    );
+
+  });
+
+  taskList.appendChild(label);
+
+  taskInput.value = "";
+}
+
+function escapeHTML(text) {
+
+  const div = document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+}
+
+addTask.addEventListener(
+  "click",
+  addNewTask
+);
+
+taskInput.addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+      addNewTask();
+    }
+
+  }
+);
+
+
+/* =========================
+   TIMER
+========================= */
+
+let time = 50 * 60;
+let timerInterval = null;
+
+const display =
+  document.getElementById("timerDisplay");
+
+function updateTimer() {
+
+  const minutes =
+    Math.floor(time / 60);
+
+  const seconds =
+    time % 60;
+
+  display.textContent =
+    String(minutes).padStart(2, "0") +
+    ":" +
+    String(seconds).padStart(2, "0");
+}
+
+
+document
+  .getElementById("startTimer")
+  .addEventListener("click", function() {
+
+    if (timerInterval) return;
+
+    timerInterval = setInterval(function() {
+
+      if (time <= 0) {
+
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        return;
+      }
+
+      time--;
+
+      updateTimer();
+
+    }, 1000);
+
+  });
+
+
+document
+  .getElementById("pauseTimer")
+  .addEventListener("click", function() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+  });
+
+
+document
+  .getElementById("resetTimer")
+  .addEventListener("click", function() {
+
+    clearInterval(timerInterval);
+
+    timerInterval = null;
+
+    time = 50 * 60;
+
+    updateTimer();
+
+  });
+
+updateTimer();
+
+</script>
+
+</body>
+</html>
